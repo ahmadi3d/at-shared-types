@@ -1,4 +1,5 @@
 import type { TabularResultBundle } from "../../tabular/domain";
+import type { ReportExecutionData, ReportExecutionReceipt, ReportExecutionRequest } from '../../documentExport/report-execution';
 
 /**
  * Runtime result of executing a DataSource.
@@ -25,4 +26,10 @@ export interface DataSourceExecutionResult<
      * after configured transforms, never retain stale provider-only rows.
      */
     tabular?: TabularResultBundle;
+    /** Transient server attestation of this exact evaluation, never a persisted binding or authority grant. */
+    reportExecution?: {
+        request: ReportExecutionRequest;
+        run: ReportExecutionReceipt;
+        data: ReportExecutionData;
+    };
 }

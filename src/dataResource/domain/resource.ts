@@ -1,6 +1,7 @@
 import type { DataSourceBinding } from "../../dataSource/domain/binding";
 import type { DataTransform } from "../../dataSource/domain/transform";
 import type { RuntimeValueExpression } from "../../runtime/domain/valueExpression";
+import type { ComputedDataPipeline } from "./computedPipeline";
 import type {
     DataResourceExecutionMode,
     DataResourceId,
@@ -31,6 +32,7 @@ export interface ComputedDataResource {
     execution: "reactive";
     inputs: Record<string, RuntimeValueExpression>;
     transform: DataTransform;
+    pipeline?: ComputedDataPipeline;
 }
 
 export type DataResource =

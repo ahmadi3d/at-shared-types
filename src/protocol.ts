@@ -1,4 +1,6 @@
 export * from "./core/protocol/errors";
+export * from "./documentExport/protocol";
+export * from "./documentExport/schema";
 export * from "./events/protocol";
 export * from "./support/protocol";
 

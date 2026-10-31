@@ -1,0 +1,251 @@
+{
+  "contractVersion": 1,
+  "capturedAt": "2026-10-28T09:00:00.000Z",
+  "rows": [
+    {
+      "id": "fake-001",
+      "customerName": "Example North",
+      "serviceName": "Fiber",
+      "quantity": 2,
+      "unitPrice": 1250.5,
+      "total": 2501,
+      "issuedAt": "2026-10-01T00:00:00.000Z",
+      "address": {
+        "city": "Example City",
+        "lines": [
+          "Sample Road",
+          "Unit 1"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "fake-002",
+      "customerName": "مشتری نمونه",
+      "serviceName": "اینترنت نمونه",
+      "quantity": 1,
+      "unitPrice": 3000,
+      "total": 3000,
+      "issuedAt": "2026-10-02T00:00:00.000Z",
+      "address": {
+        "city": "شهر نمونه",
+        "lines": [
+          "خیابان نمونه"
+        ]
+      },
+      "note": "=SUM(A1:A2)"
+    }
+  ],
+  "singleObject": {
+    "invoiceNo": "FAKE-2026-001",
+    "customerName": "مشتری نمونه",
+    "issuedAt": "2026-10-28T09:00:00.000Z",
+    "total": 5501,
+    "details": {
+      "tags": [
+        "sample",
+        "نمونه"
+      ],
+      "approved": true,
+      "optional": null
+    },
+    "externalKeys": {
+      "CustomerID": "FAKE-001",
+      "Cost_Center": "SAMPLE"
+    }
+  },
+  "tabs": [
+    {
+      "tabId": "invoices",
+      "rowKeys": [
+        "fake-001",
+        "fake-002"
+      ]
+    },
+    {
+      "tabId": "summary",
+      "rowKeys": [
+        "summary-001"
+      ]
+    }
+  ],
+  "summaryRows": [
+    {
+      "id": "summary-001",
+      "total": 5501,
+      "rowCount": 2
+    }
+  ],
+  "templates": [
+    {
+      "templateId": "sample-en-simple",
+      "type": "docx",
+      "locale": "en",
+      "direction": "ltr",
+      "layout": "simple",
+      "placeholders": [
+        "title",
+        "generatedAt",
+        "rows",
+        "customerName",
+        "total"
+      ]
+    },
+    {
+      "templateId": "sample-en-rich",
+      "type": "docx",
+      "locale": "en",
+      "direction": "ltr",
+      "layout": "rich",
+      "placeholders": [
+        "title",
+        "generatedAt",
+        "rows",
+        "customerName",
+        "total"
+      ]
+    },
+    {
+      "templateId": "sample-fa-simple",
+      "type": "docx",
+      "locale": "fa",
+      "direction": "rtl",
+      "layout": "simple",
+      "placeholders": [
+        "title",
+        "generatedAt",
+        "rows",
+        "customerName",
+        "total"
+      ]
+    },
+    {
+      "templateId": "sample-fa-rich",
+      "type": "docx",
+      "locale": "fa",
+      "direction": "rtl",
+      "layout": "rich",
+      "placeholders": [
+        "title",
+        "generatedAt",
+        "rows",
+        "customerName",
+        "total"
+      ]
+    },
+    {
+      "templateId": "sample-html",
+      "type": "html",
+      "locale": "en",
+      "direction": "ltr",
+      "layout": "rich",
+      "placeholders": [
+        "title",
+        "generatedAt",
+        "rows",
+        "customerName",
+        "total"
+      ]
+    }
+  ],
+  "observationHistoryCases": [
+    {
+      "id": "standard-queue",
+      "exportBehavior": "queue",
+      "historyMode": "standard",
+      "expectedHistory": true,
+      "expectedDefaultTtlDays": 30,
+      "expectedHandoff": "history"
+    },
+    {
+      "id": "standard-wait",
+      "exportBehavior": "wait",
+      "historyMode": "standard",
+      "expectedHistory": true,
+      "expectedDefaultTtlDays": 30,
+      "expectedHandoff": "history"
+    },
+    {
+      "id": "ephemeral-queue",
+      "exportBehavior": "queue",
+      "historyMode": "ephemeral",
+      "expectedHistory": false,
+      "expectedDefaultTtlDays": 1,
+      "expectedHandoff": "job"
+    },
+    {
+      "id": "ephemeral-wait",
+      "exportBehavior": "wait",
+      "historyMode": "ephemeral",
+      "expectedHistory": false,
+      "expectedDefaultTtlDays": 1,
+      "expectedHandoff": "job"
+    }
+  ],
+  "sizeCases": [
+    {
+      "id": "inherit",
+      "globalMb": 100,
+      "expectedBytes": 104857600
+    },
+    {
+      "id": "smaller",
+      "globalMb": 100,
+      "localMb": 5,
+      "expectedBytes": 5242880
+    },
+    {
+      "id": "larger",
+      "globalMb": 100,
+      "localMb": 200,
+      "expectedBytes": 209715200
+    },
+    {
+      "id": "beyond-int32",
+      "globalMb": 100,
+      "localMb": 2048.5,
+      "expectedBytes": 2148007936
+    }
+  ],
+  "streamCounter": {
+    "limitBytes": 2147483648,
+    "chunks": [
+      1073741824,
+      1073741824,
+      1
+    ],
+    "expectedAtLimit": 2147483648,
+    "expectedOverLimit": 2147483649
+  },
+  "apiReportRequest": {
+    "contractVersion": 1,
+    "format": "pdf",
+    "page": {
+      "formId": "1",
+      "formVersionId": "2",
+      "actionId": "report-export"
+    },
+    "source": {
+      "kind": "published",
+      "resourceId": "fake-api-resource",
+      "parameters": {
+        "cycleCode": "FAKE-202610",
+        "optionalFilter": null
+      },
+      "selection": {
+        "mode": "selected",
+        "tabIds": [
+          "invoices"
+        ],
+        "rowKeys": [
+          "fake-002"
+        ]
+      }
+    },
+    "metadata": {
+      "title": "گزارش نمونه",
+      "locale": "fa",
+      "direction": "rtl"
+    }
+  }
+}

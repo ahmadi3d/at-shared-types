@@ -1,5 +1,6 @@
 export type * from "./core/domain/json.types";
 export type * from "./events/domain";
+export type * from "./documentExport/domain";
 export type * from "./support/domain";
 export type * from "./archive/domain";
 export type * from "./ai/domain/engine";
@@ -389,6 +390,15 @@ export namespace AtDomainDto {
     export type DataResourceExecutionMode = import("./dataResource/domain").DataResourceExecutionMode;
     export type SourceDataResource = import("./dataResource/domain").SourceDataResource;
     export type ComputedDataResource = import("./dataResource/domain").ComputedDataResource;
+    export type ComputedDataPipeline = import("./dataResource/domain").ComputedDataPipeline;
+    export type ComputedPipelineValueExpression = import("./dataResource/domain").ComputedPipelineValueExpression;
+    export type ComputedPipelineErrorPolicy = import("./dataResource/domain").ComputedPipelineErrorPolicy;
+    export type ComputedPipelineCollectionMode = import("./dataResource/domain").ComputedPipelineCollectionMode;
+    export type ComputedPipelineOperationBase = import("./dataResource/domain").ComputedPipelineOperationBase;
+    export type ComputedPipelineInvokeOperation = import("./dataResource/domain").ComputedPipelineInvokeOperation;
+    export type ComputedPipelineTransformOperation = import("./dataResource/domain").ComputedPipelineTransformOperation;
+    export type ComputedPipelineForEachOperation = import("./dataResource/domain").ComputedPipelineForEachOperation;
+    export type ComputedPipelineOperation = import("./dataResource/domain").ComputedPipelineOperation;
     export type DataResource = import("./dataResource/domain").DataResource;
     export type DataGraphVersion = import("./dataResource/domain").DataGraphVersion;
     export type DataGraph = import("./dataResource/domain").DataGraph;
