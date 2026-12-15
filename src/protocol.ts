@@ -1,4 +1,6 @@
 export * from "./core/protocol/errors";
+export * from "./core/protocol/app-category";
+export * from "./navigation/protocol/menu-translation";
 export * from "./documentExport/protocol";
 export * from "./documentExport/schema";
 export * from "./events/protocol";

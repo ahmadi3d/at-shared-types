@@ -1,3 +1,4 @@
+import type { AppCategoryMetadata } from "../../core/domain/app-category";
 import type { AtJsonValue } from "../../core/domain/json.types";
 import type { DataShape } from "../../dataShape/domain";
 import type { DataContractImplementationDefinition } from "./implementation";
@@ -43,6 +44,8 @@ export interface DataContractVersionDefinition {
     version: DataContractVersion;
     status: DataContractStatus;
     effect: DataContractEffect;
+    /** Require an active implementation, including all nested executions. */
+    requireImplemented?: boolean;
     inputShape: DataShape;
     outputShape: DataShape;
     mock?: DataContractMockDefinition;
@@ -63,7 +66,7 @@ export interface DataContractDefinition {
  * A future dedicated repository can reconstruct the exact same service model
  * from normalized tables without leaking that storage change to consumers.
  */
-export interface DataContractDocument {
+export interface DataContractDocument extends AppCategoryMetadata {
     definition: DataContractDefinition;
     implementations: DataContractImplementationDefinition[];
 }
@@ -83,7 +86,7 @@ export interface DataContractRecord extends DataContractDocument {
 }
 
 /** Consumer metadata exposes WHAT and availability, never provider configuration. */
-export interface DataContractMetadata {
+export interface DataContractMetadata extends AppCategoryMetadata {
     id: DataContractId;
     uuid?: DataContractUuid;
     revision: number;

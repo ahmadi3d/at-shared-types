@@ -1,3 +1,10 @@
+import type { AppCategoryMetadata } from "../../core/domain/app-category";
+
+export interface MenuNodeTranslation extends AppCategoryMetadata {
+    /** Stable key supplied by the author, independent of the rendered label. */
+    languageKey?: string;
+}
+
 /** Menu data supplies presentation/destinations; executable pages remain code-registered. */
 export type PublishedMenuDestination =
     | {
@@ -9,10 +16,9 @@ export type PublishedMenuDestination =
         formId: number
     };
 
-export interface PublishedMenuItem {
+export interface PublishedMenuItem extends MenuNodeTranslation {
     id: string;
     label: string;
-    languageKey?: string;
     icon?: string;
     visible: boolean;
     disabled: boolean;

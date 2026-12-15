@@ -27,6 +27,7 @@ import type {
     WorkflowStartInstanceInput,
     WorkflowStartInstanceResult,
     WorkflowStartableDefinition,
+    WorkflowBusinessDomain,
     WorkflowTaskAssignmentInput,
     WorkflowTaskAssignmentResult,
     WorkflowTaskSummary,
@@ -65,6 +66,7 @@ export type WorkflowProcedureCatalogEntryWireDto = SnakeKeys<Omit<WorkflowProced
 export type WorkflowStartInstanceInputWireDto = SnakeKeys<WorkflowStartInstanceInput>;
 export type WorkflowStartInstanceResultWireDto = SnakeKeys<WorkflowStartInstanceResult>;
 export type WorkflowStartableDefinitionWireDto = SnakeKeys<WorkflowStartableDefinition>;
+export type WorkflowBusinessDomainWireDto = SnakeKeys<WorkflowBusinessDomain>;
 export type WorkflowInstanceSummaryWireDto = SnakeKeys<WorkflowInstanceSummary>;
 export type WorkflowInstanceDetailWireDto = SnakeKeys<WorkflowInstanceDetail>;
 export type WorkflowTaskSummaryWireDto = SnakeKeys<WorkflowTaskSummary>;

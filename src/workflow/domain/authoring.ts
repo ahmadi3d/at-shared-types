@@ -1,3 +1,5 @@
+import type { AppCategoryMetadata } from "../../core/domain/app-category";
+import type { BusinessDomainReference } from "../../core/domain/business-domain";
 import type { AtJsonObject, AtJsonValue } from "../../core/domain/json.types";
 import type { AtRoutineExecutionContext, AtWorkflowTaskHook } from "../../authorization/domain/policy";
 
@@ -15,8 +17,20 @@ export interface WorkflowTaxonomy {
     subcategory: WorkflowAuthoringReference | null;
 }
 
+export type WorkflowStartScopePolicyKey =
+    | "GLOBAL"
+    | "CUSTOMER_OWNER"
+    | "EXPLICIT_TELECOM_UNIT"
+    | "EXPLICIT_RESOURCE";
+
+export interface WorkflowBusinessDomain extends BusinessDomainReference {
+    title: string;
+    scopeResourceKind: string;
+    customerLookupProviderKey: string | null;
+}
+
 /** Numeric model ID is local; the server-derived key carries immutable engine identity. */
-export interface WorkflowModelSummary {
+export interface WorkflowModelSummary extends AppCategoryMetadata {
     id: number;
     /** Read-only server-derived BPMN process key. */
     key: string;
@@ -27,7 +41,8 @@ export interface WorkflowModelSummary {
     latestPublishedVersionNo: number | null;
     updatedAt: string;
     taxonomy?: WorkflowTaxonomy | null;
-    startScopePolicyKey?: "GLOBAL" | "CUSTOMER_OWNER" | "EXPLICIT_TELECOM_UNIT";
+    businessDomainKey?: string | null;
+    startScopePolicyKey?: WorkflowStartScopePolicyKey;
 }
 
 export interface WorkflowModelDetail extends WorkflowModelSummary {
@@ -36,24 +51,26 @@ export interface WorkflowModelDetail extends WorkflowModelSummary {
     metadata?: AtJsonObject | null;
 }
 
-export interface WorkflowModelCreateInput {
+export interface WorkflowModelCreateInput extends AppCategoryMetadata {
     title: string;
     description?: string | null;
 }
 
-export interface WorkflowModelUpdateInput {
+export interface WorkflowModelUpdateInput extends AppCategoryMetadata {
     title: string;
     description?: string | null;
-    bpmnArchiveId: string;
+    bpmnArchiveId: string | null;
     metadata?: AtJsonObject | null;
     expectedRevision: number;
     categoryId?: number | null;
     subcategoryId?: number | null;
+    /** Omitted updates preserve the current domain. */
+    businessDomainKey?: string | null;
     /** Omitted updates preserve the current start-scope policy. */
-    startScopePolicyKey?: "GLOBAL" | "CUSTOMER_OWNER" | "EXPLICIT_TELECOM_UNIT";
+    startScopePolicyKey?: WorkflowStartScopePolicyKey;
 }
 
-export interface WorkflowModelVersionSummary {
+export interface WorkflowModelVersionSummary extends AppCategoryMetadata {
     /** Existing `cat.business_model_versions.id`. */
     modelVersionId: number;
     modelId: number;
@@ -67,6 +84,7 @@ export interface WorkflowModelVersionSummary {
     createdAt: string;
     publishedAt?: string | null;
     taxonomy?: WorkflowTaxonomy | null;
+    businessDomainKey?: string | null;
 }
 
 export interface WorkflowFrozenElementConfig {
@@ -79,7 +97,7 @@ export interface WorkflowFrozenElementConfig {
     scriptSha256: string | null;
 }
 
-/** Exact SQL-frozen version; none of these fields comes from the mutable model draft. */
+/** Exact SQL-frozen version with live presentation category metadata. */
 export interface WorkflowModelVersionDetail extends WorkflowModelVersionSummary {
     title: string;
     description: string | null;

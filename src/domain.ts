@@ -1,4 +1,10 @@
 export type * from "./core/domain/json.types";
+export type * from "./core/domain/app-category";
+export * from "./core/domain/business-domain";
+export type * from "./forms/domain";
+export * from "./forms/domain/form-pattern-validation";
+export * from "./forms/domain/form-validation-preset";
+export type * from "./language/domain";
 export type * from "./events/domain";
 export type * from "./documentExport/domain";
 export type * from "./support/domain";

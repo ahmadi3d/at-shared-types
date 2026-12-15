@@ -253,20 +253,30 @@ export function normalizeWorkflowTaskMultiInstance(value: unknown): WorkflowTask
         !path(value.collectionPath) || !variable(value.itemVariable) || value.itemVariable === "loopCounter" ||
         value.indexVariable !== undefined && !variable(value.indexVariable) ||
         value.itemVariable === (value.indexVariable ?? "loopCounter") || typeof value.sequential !== "boolean" ||
-        !isRecord(value.resourceScope) || !closed(value.resourceScope, ["telecomUnitPath", "billingRunReviewIdPath"]) ||
-        !path(value.resourceScope.telecomUnitPath) ||
-        value.resourceScope.billingRunReviewIdPath !== undefined && !path(value.resourceScope.billingRunReviewIdPath)) return null;
+        !isRecord(value.resourceScope)) return null;
+
+    const scope = value.resourceScope;
+    let resourceScope: WorkflowTaskMultiInstance["resourceScope"];
+    if (closed(scope, ["resourceIdPath"]) && path(scope.resourceIdPath)) {
+        resourceScope = { resourceIdPath: scope.resourceIdPath };
+    } else if (
+        closed(scope, ["telecomUnitPath", "billingRunReviewIdPath"]) &&
+        path(scope.telecomUnitPath) &&
+        (scope.billingRunReviewIdPath === undefined || path(scope.billingRunReviewIdPath))
+    ) {
+        resourceScope = {
+            telecomUnitPath: scope.telecomUnitPath,
+            ...(scope.billingRunReviewIdPath === undefined ? {} : { billingRunReviewIdPath: scope.billingRunReviewIdPath }),
+        };
+    } else {
+        return null;
+    }
     return {
         collectionPath: value.collectionPath,
         itemVariable: value.itemVariable,
         ...(value.indexVariable === undefined ? {} : { indexVariable: value.indexVariable as string }),
         sequential: value.sequential,
-        resourceScope: {
-            telecomUnitPath: value.resourceScope.telecomUnitPath,
-            ...(value.resourceScope.billingRunReviewIdPath === undefined ? {} : {
-                billingRunReviewIdPath: value.resourceScope.billingRunReviewIdPath as string,
-            }),
-        },
+        resourceScope,
     };
 }
 

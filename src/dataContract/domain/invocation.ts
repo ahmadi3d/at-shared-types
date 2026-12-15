@@ -1,10 +1,12 @@
 import type { AtJsonValue } from "../../core/domain/json.types";
 import type {
+    DataContractEnvironment,
     DataContractId,
     DataContractImplementationId,
     DataContractReference,
     DataContractVersion,
 } from "./identity";
+import type { DataContractImplementationType } from "./implementation";
 
 /** Request understood by the shared Data Contract service/runtime boundary. */
 export interface DataContractInvocationRequest extends DataContractReference {
@@ -25,6 +27,10 @@ export interface DataContractInvocationMetadata {
     origin?: "implementation" | "mock" | "mock-fallback";
     effect?: "read" | "write";
     implementationId?: DataContractImplementationId;
+    /** Actual server environment and selected binding, without provider configuration. */
+    environment?: DataContractEnvironment;
+    binding?: { type: DataContractImplementationType; environment: DataContractEnvironment | null };
+    requireImplemented?: boolean;
 }
 
 /** Successful result of invoking a Data Contract. */

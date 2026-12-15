@@ -50,6 +50,8 @@ interface DatabaseDataSourceConfigBase {
 
 export interface DatabaseProcedureDataSourceConfig extends DatabaseDataSourceConfigBase {
     objectType: "procedure";
+    /** Zero-based result set selection. An omitted index preserves the provider's default. */
+    resultSetIndex?: number;
 }
 
 export interface DatabaseTableDataSourceConfig extends DatabaseDataSourceConfigBase {

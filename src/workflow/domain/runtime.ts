@@ -1,12 +1,13 @@
+import type { AppCategoryId, AppCategoryMetadata } from "../../core/domain/app-category";
 import type { AtJsonObject, AtJsonValue } from "../../core/domain/json.types";
 import type { WorkflowCompletionAction, WorkflowReferenceId } from "./model";
-import type { WorkflowTaxonomy } from "./authoring";
+import type { WorkflowStartScopePolicyKey, WorkflowTaxonomy } from "./authoring";
 
 export type WorkflowInstanceState =
     | "starting" | "running" | "suspended" | "completed"
     | "canceling" | "canceled" | "failed";
 
-export interface WorkflowStartableDefinition {
+export interface WorkflowStartableDefinition extends AppCategoryMetadata {
     modelId: number;
     modelVersionId: number;
     versionNo: number;
@@ -14,13 +15,18 @@ export interface WorkflowStartableDefinition {
     title: string;
     description: string | null;
     taxonomy?: WorkflowTaxonomy | null;
-    startScopePolicyKey?: "GLOBAL" | "CUSTOMER_OWNER" | "EXPLICIT_TELECOM_UNIT";
+    businessDomainKey?: string | null;
+    customerLookupProviderKey?: string | null;
+    scopeResourceKind?: string | null;
+    startScopePolicyKey?: WorkflowStartScopePolicyKey;
 }
 
 export interface WorkflowStartInstanceInput {
     /** Accepted only by the server-owned frozen start-scope policy. */
     customerId?: string | null;
     telecomUnitId?: string | null;
+    customerLookupProviderKey?: string | null;
+    scopeResourceId?: string | null;
     /** Client-generated UUID for idempotency. */
     commandId: string;
     modelId: number;
@@ -37,7 +43,7 @@ export interface WorkflowStartInstanceResult {
     contextVersion: number;
 }
 
-export interface WorkflowInstanceSummary extends WorkflowStartInstanceResult {
+export interface WorkflowInstanceSummary extends WorkflowStartInstanceResult, AppCategoryMetadata {
     modelId: number;
     modelTitle: string;
     startedAt: string | null;
@@ -75,7 +81,9 @@ export interface WorkflowTaskSummary {
 
 export interface WorkflowInputDataLoadResult {
     task: WorkflowTaskSummary;
-    form: {
+    /** Category of the exact owning model, including called workflows. */
+    modelAppCategoryId?: AppCategoryId | null;
+    form: AppCategoryMetadata & {
         id: WorkflowReferenceId;
         versionId: WorkflowReferenceId;
         title: string | null;
@@ -172,7 +180,7 @@ export interface WorkflowDiagramActivity {
     endedAt: string | null;
 }
 
-export interface WorkflowDiagramScope {
+export interface WorkflowDiagramScope extends AppCategoryMetadata {
     flowableProcessInstanceId: string;
     modelVersionId: number;
     flowableProcessDefinitionId: string;
@@ -182,7 +190,7 @@ export interface WorkflowDiagramScope {
     historicActivities: WorkflowDiagramActivity[];
 }
 
-export interface WorkflowDiagramResult {
+export interface WorkflowDiagramResult extends AppCategoryMetadata {
     instanceId: number;
     modelVersionId: number;
     flowableProcessDefinitionId: string;

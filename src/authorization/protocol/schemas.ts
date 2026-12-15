@@ -97,6 +97,10 @@ export const AtPostActionDispatchSchema = object({
     ["version", "eventId", "correlationId", "occurredAt", "routineKey", "action"]);
 export const AtRoutineScopePolicySchema = { oneOf: [
         object({ key: { const: "none" } }, ["key"]),
+        object({
+            key: { const: "business.registered" },
+            providerKey: { type: "string", maxLength: 64, pattern: "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$" }
+        }, ["key", "providerKey"]),
         object({ key: { const: "telecomUnit.parameter" }, telecomUnitParameter: name }, ["key", "telecomUnitParameter"]),
         object({ key: { const: "customer.byId" }, customerIdParameter: name }, ["key", "customerIdParameter"]),
         object({

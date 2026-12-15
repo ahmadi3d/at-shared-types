@@ -57,10 +57,9 @@ export interface WorkflowTaskMultiInstance {
     indexVariable?: string;
     sequential: boolean;
     /** Paths are relative to the engine-local item, never browser form data. */
-    resourceScope: {
-        telecomUnitPath: string;
-        billingRunReviewIdPath?: string;
-    };
+    resourceScope:
+        | { telecomUnitPath: string; billingRunReviewIdPath?: string; resourceIdPath?: never }
+        | { resourceIdPath: string; telecomUnitPath?: never; billingRunReviewIdPath?: never };
 }
 
 export interface WorkflowUserTaskDefinitionV4 {

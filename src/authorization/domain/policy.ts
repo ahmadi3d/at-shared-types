@@ -7,10 +7,11 @@ export interface AtWorkflowRoutinePolicyDto {
     taskHooks?: AtWorkflowTaskHook[];
 }
 export type AtScopePolicyKey = "none" | "telecomUnit.parameter" | "customer.byId" |
-    "customer.ownerTransfer" | "workflow.instance" | "workflow.start" | "workflow.scopeTransfer";
+    "customer.ownerTransfer" | "workflow.instance" | "workflow.start" | "workflow.scopeTransfer" | "business.registered";
 /** Fixed bindings name validated input fields, never expressions/code. */
 export type AtRoutineScopePolicyDto =
     | { key: "none" }
+    | { key: "business.registered"; providerKey: string }
     | {
         key: "telecomUnit.parameter";
         telecomUnitParameter: string
