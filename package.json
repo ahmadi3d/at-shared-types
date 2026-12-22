@@ -40,7 +40,7 @@
     "ai:status": "ai-bundle status"
   },
   "devDependencies": {
-    "@ahmadi3d/ai-bundle": "^0.1.5",
+    "@ahmadi3d/ai-bundle": "^0.2.4",
     "rimraf": "^6.1.2",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3"
