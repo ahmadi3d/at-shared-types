@@ -2,6 +2,7 @@ export type * from "./ai/transport/wire.types";
 export type * from "./ai/transport/chat";
 export type * from "./ai/transport/platform";
 export type * from "./core/transport/responses";
+export * from "./core/transport/application-capabilities";
 export type * from "./core/domain/app-category";
 export type * from "./forms/domain";
 export type * from "./language/domain";
